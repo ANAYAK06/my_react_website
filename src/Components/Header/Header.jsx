@@ -6,7 +6,7 @@ import me from '../../assets/me.png'
 
 function Header() {
   return (
-    <header>
+    <header id="home">
         <div className=" header_container">
             <div className="left_container">
                 <div className="left_container-wrapper">
@@ -21,7 +21,7 @@ function Header() {
             <div className="right_container">
                 <div className='color-bg i-bg'>
                 </div>
-                <img src={me} alt="" className="i-img" />
+                <img src={me} alt="Anoop Narayanan portrait" className="i-img" />
             </div>
         </div>
 

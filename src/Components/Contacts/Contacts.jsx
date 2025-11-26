@@ -4,16 +4,21 @@ import {MdOutlineMailOutline} from 'react-icons/md'
 import {RiMessengerLine} from 'react-icons/ri'
 import {BsWhatsapp} from 'react-icons/bs'
 import { useRef } from 'react';
-import emailjs from 'emailjs-com';
+import emailjs from '@emailjs/browser';
 
 function Contacts() {
     const form = useRef();
   const sendEmail = (e)=> {
     e.preventDefault();
-    
-    emailjs.sendForm('service_ut9n93h', 'template_bunryvn', form.current, 'EOHq_MFlfcVPWYSAJ')
+
+    emailjs.sendForm(
+      process.env.REACT_APP_EMAILJS_SERVICE_ID,
+      process.env.REACT_APP_EMAILJS_TEMPLATE_ID,
+      form.current,
+      process.env.REACT_APP_EMAILJS_PUBLIC_KEY
+    )
     e.target.reset()
-    
+
   }
  
   return (

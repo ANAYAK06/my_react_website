@@ -13,7 +13,7 @@ function About() {
       <div className="container about_container">
         <div className="about_me">
           <div className="">
-            <img src={ME} alt="" className='about_me-image' />
+            <img src={ME} alt="Anoop Narayanan in professional attire" className='about_me-image' />
           </div>
         </div>
         <div className="about_content">
@@ -45,7 +45,7 @@ function About() {
             Working on different areas of Web app development.   Last 9+ years working on a ERP app which is  mostly suitable for construction companies. Also have knowledge in Accounts field and different areas of Business Management.
 
           </p>
-          <a href="http://" className='btn btn-primary'>Lt's Talk</a>
+          <a href="#contacts" className='btn btn-primary'>Let's Talk</a>
 
         </div>
       </div>

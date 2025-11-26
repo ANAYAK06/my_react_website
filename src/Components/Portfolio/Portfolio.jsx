@@ -23,7 +23,7 @@ function Portfolio() {
                         <div className="p-circle g"></div>
                         </div>
                     <div className='portfolio_item-image'>
-                        <img src={image} alt="" className='p_item-image' />
+                        <img src={image} alt={title} className='p_item-image' />
                     </div>
                     
                     

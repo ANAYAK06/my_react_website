@@ -1,6 +1,5 @@
 import W1 from '../../assets/web1.png'
 import W2 from '../../assets/web2.png'
-import W3 from '../../assets/web3.png'
 import W4 from '../../assets/web4.png'
 import W5 from '../../assets/web5.png'
 import W6 from '../../assets/web6.png'
@@ -27,7 +26,7 @@ export const data  = [
         image : W6,
         title : "Website & Projects",
         github: "https://github.com",
-        demo:"esselprojects.com"
+        demo:"https://esselprojects.com"
     },
     {
         id :4,
