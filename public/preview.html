@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anoop Narayanan - Preview</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; list-style:none; text-decoration:none; }
+    :root {
+      --color-bg: #1f1f38;
+      --color-bg-variant: #2c2c6c;
+      --color-primary: #4db5ff;
+      --color-primary-variant: rgba(77,181,255,0.4);
+      --color-white: #fff;
+      --color-light: rgba(255,255,255,0.6);
+      --transition: all 400ms ease;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; line-height: 1.7; background: var(--color-bg); color: var(--color-white); }
+    .container { width: 75%; margin: 0 auto; }
+    h1,h2,h3,h4 { font-weight: 500; }
+    h1 { font-size: 2.5rem; }
+    section { margin-top: 8rem; }
+    section > h2, section > h5 { text-align: center; color: var(--color-bg-variant); }
+    section > h2 { color: var(--color-primary); margin-bottom: 3rem; }
+    .btn { display: inline-block; color: var(--color-primary); padding: 0.75rem 1.2rem; border-radius: 0.4rem; cursor: pointer; border: 1px solid var(--color-primary); transition: var(--transition); }
+    .btn-primary { background: var(--color-primary); color: var(--color-bg); }
+    a { color: var(--color-primary); transition: var(--transition); }
+    a:hover { color: var(--color-white); }
+    img { display: block; width: 100%; object-fit: cover; }
+
+    /* ===== TOGGLE ===== */
+    .toggle { position: fixed; top: 1rem; left: 1rem; z-index: 999; }
+    .toggle input[type="checkbox"] { width: 40px; height: 20px; appearance: none; background: var(--color-bg-variant); border-radius: 20px; cursor: pointer; position: relative; transition: var(--transition); }
+    .toggle input[type="checkbox"]::before { content:''; width: 16px; height: 16px; border-radius: 50%; background: var(--color-primary); position: absolute; top: 2px; left: 2px; transition: var(--transition); }
+    .toggle input[type="checkbox"]:checked { background: var(--color-primary-variant); }
+    .toggle input[type="checkbox"]:checked::before { left: 22px; }
+    .toggle label { color: var(--color-light); font-size: 0.75rem; margin-left: 0.5rem; }
+
+    /* ===== HEADER ===== */
+    header { height: 100vh; padding-top: 7rem; overflow: hidden; }
+    .header_container { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; height: 100%; }
+    .left_container-wrapper h2 { color: var(--color-light); font-size: 1.1rem; font-weight: 300; margin-bottom: 0.5rem; }
+    .left_container-wrapper h1 { color: var(--color-primary); font-size: 2.5rem; margin-bottom: 1rem; }
+    .cta { display: flex; gap: 1.2rem; margin-top: 1.5rem; }
+    .right_container { position: relative; display: flex; justify-content: center; }
+    .i-bg { width: 16rem; height: 16rem; border-radius: 50%; background: linear-gradient(to bottom, var(--color-primary), transparent); display: flex; align-items: flex-end; overflow: hidden; }
+    .i-img { max-height: 100%; border-radius: 50%; object-fit: contain; }
+
+    /* ===== NAV ===== */
+    nav { background: rgba(0,0,0,0.3); width: max-content; padding: 0.7rem 1.7rem; z-index: 2; position: fixed; left: 50%; transform: translateX(-50%); bottom: 2rem; display: flex; gap: 0.8rem; border-radius: 3rem; backdrop-filter: blur(15px); }
+    nav a { background: transparent; padding: 0.9rem; border-radius: 50%; display: flex; color: var(--color-light); font-size: 1.1rem; }
+    nav a.active { background: var(--color-primary-variant); color: var(--color-white); }
+
+    /* ===== ABOUT ===== */
+    .about_container { display: grid; grid-template-columns: 35% 50%; gap: 15%; }
+    .about_me { width: 100%; aspect-ratio: 1; border-radius: 2rem; background: linear-gradient(45deg, transparent, var(--color-primary), transparent); display: grid; place-items: center; }
+    .about_me-image { border-radius: 2rem; overflow: hidden; transform: rotate(10deg); transition: var(--transition); width: 100%; }
+    .about_me-image:hover { transform: rotate(0); }
+    .about_cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .about-card { background: var(--color-bg-variant); border: 1px solid transparent; border-radius: 1rem; padding: 2rem; text-align: center; transition: var(--transition); cursor: default; }
+    .about-card:hover { background: transparent; border-color: var(--color-primary-variant); cursor: default; }
+    .about_icon { font-size: 1.4rem; margin-bottom: 1rem; color: var(--color-primary); }
+    .about-card h5 { font-size: 0.95rem; font-weight: 500; }
+    .about-card small { font-size: 0.7rem; color: var(--color-light); }
+    .about_content p { margin: 2rem 0 2.6rem; color: var(--color-light); }
+
+    /* ===== EXPERIENCE ===== */
+    .experience_container { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .experience_frontend { background: var(--color-bg-variant); padding: 2.4rem 5rem; border-radius: 2rem; border: 1px solid transparent; }
+    .experience_frontend h3 { text-align: center; margin-bottom: 2rem; color: var(--color-primary); font-size: 1rem; }
+    .experience_content { display: grid; grid-template-columns: 1fr 1fr; row-gap: 2rem; }
+    .experience_details { display: flex; gap: 1rem; }
+    .experience_details-icon { margin-top: 6px; color: var(--color-primary); }
+    .experience_details small { font-size: 0.7rem; color: var(--color-light); }
+
+    /* ===== PORTFOLIO ===== */
+    .portfolio_container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+    .portfolio_item { background: var(--color-bg-variant); padding: 1.2rem; border-radius: 2rem; border: 1px solid transparent; transition: var(--transition); }
+    .portfolio_item:hover { border-color: var(--color-primary-variant); background: transparent; }
+    .p-browser { display: flex; gap: 0.5rem; padding: 0.5rem 0; }
+    .p-circle { width: 10px; height: 10px; border-radius: 50%; }
+    .p-circle.r { background: #ff605c; }
+    .p-circle.y { background: #ffbd44; }
+    .p-circle.g { background: #00ca4e; }
+    .portfolio_item-image { border-radius: 1.5rem; overflow: hidden; }
+    .portfolio_item-cta { display: flex; gap: 1rem; margin-bottom: 1rem; justify-content: center; margin-top: 1rem; }
+    .p-icon { font-size: 1.2rem; color: var(--color-primary); transition: var(--transition); }
+    .p-icon:hover { color: var(--color-white); }
+    .p_item-image { height: 130px; object-fit: cover; border-radius: 1rem; }
+
+    /* ===== CONTACTS ===== */
+    .contact_container { width: 58%; display: grid; grid-template-columns: 30% 58%; gap: 12%; }
+    .contact_options { display: flex; flex-direction: column; gap: 1.2rem; }
+    .contact_option { background: var(--color-bg-variant); border: 1px solid transparent; padding: 1.2rem; border-radius: 1.2rem; text-align: center; border: 1px solid transparent; transition: var(--transition); }
+    .contact_option:hover { background: transparent; border-color: var(--color-primary-variant); }
+    .contact_option-icon { font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--color-primary); }
+    .contact_option h4 { font-size: 1rem; }
+    .contact_option h5 { font-size: 0.75rem; color: var(--color-light); }
+    form { display: flex; flex-direction: column; gap: 1.2rem; }
+    form input, form textarea { width: 100%; padding: 1.5rem; border-radius: 0.5rem; background: transparent; border: 2px solid var(--color-primary-variant); resize: none; color: var(--color-white); font-family: 'Poppins', sans-serif; font-size: 0.9rem; }
+    form input::placeholder, form textarea::placeholder { color: var(--color-light); }
+
+    /* ===== FOOTER ===== */
+    footer { background: var(--color-bg-variant); padding: 3rem 0; text-align: center; font-size: 0.9rem; margin-top: 7rem; }
+    footer a { color: var(--color-primary); }
+    .footer_socials { display: flex; justify-content: center; gap: 1rem; margin-bottom: 4rem; }
+    .footer_socials a { background: var(--color-bg); color: var(--color-white); padding: 0.8rem; border-radius: 0.7rem; display: flex; border: 1px solid transparent; transition: var(--transition); }
+    .footer_socials a:hover { background: transparent; color: var(--color-bg-variant); border-color: var(--color-bg); }
+    .footer_copyright { color: var(--color-light); font-size: 0.75rem; }
+
+    /* placeholder image box */
+    .img-placeholder { background: var(--color-bg-variant); border-radius: 1rem; display: flex; align-items: center; justify-content: center; color: var(--color-light); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <!-- TOGGLE -->
+  <div class="toggle">
+    <input type="checkbox" id="darkToggle" checked />
+    <label for="darkToggle">Dark Mode</label>
+  </div>
+
+  <!-- HEADER -->
+  <header id="home">
+    <div class="container header_container">
+      <div class="left_container">
+        <div class="left_container-wrapper">
+          <h2>Hello, My Name is</h2>
+          <h1>Anoop Narayanan</h1>
+          <div class="cta">
+            <a href="#" class="btn btn_cv">Download CV</a>
+            <a href="#contacts" class="btn btn-primary">Let's Talk</a>
+          </div>
+        </div>
+      </div>
+      <div class="right_container">
+        <div class="i-bg img-placeholder" style="width:16rem;height:16rem;">
+          [ Profile Image ]
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#home" class="active" title="Home">🏠</a>
+    <a href="#about" title="About">👤</a>
+    <a href="#experience" title="Experience">📖</a>
+    <a href="#portfolio" title="Portfolio">📁</a>
+    <a href="#contacts" title="Contacts">💬</a>
+  </nav>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h5>Get to Know</h5>
+    <h2>About Me</h2>
+    <div class="container about_container">
+      <div class="about_me">
+        <div class="img-placeholder" style="width:100%;height:22rem;border-radius:2rem;">
+          [ About Image ]
+        </div>
+      </div>
+      <div class="about_content">
+        <div class="about_cards">
+          <article class="about-card">
+            <div class="about_icon">🏆</div>
+            <h5>Total Experience</h5>
+            <small>11+ Years Working</small>
+          </article>
+          <article class="about-card">
+            <div class="about_icon">🏦</div>
+            <h5>Experience in Bank</h5>
+            <small>1 Year</small>
+          </article>
+          <article class="about-card">
+            <div class="about_icon">📂</div>
+            <h5>Projects Experience</h5>
+            <small>9+ Years</small>
+          </article>
+        </div>
+        <p>
+          Working on different areas of Web app development. Last 9+ years working on an ERP app which is mostly suitable for construction companies. Also have knowledge in Accounts field and different areas of Business Management.
+        </p>
+        <a href="#contacts" class="btn btn-primary">Let's Talk</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <h5>What Skills I Have</h5>
+    <h2>My Experience</h2>
+    <div class="container experience_container">
+      <div class="experience_frontend">
+        <h3>Frontend Development</h3>
+        <div class="experience_content">
+          <div class="experience_details"><span class="experience_details-icon">✅</span><div><h4>HTML</h4><small class="text-light">Experienced</small></div></div>
+          <div class="experience_details"><span class="experience_details-icon">✅</span><div><h4>CSS</h4><small class="text-light">Experienced</small></div></div>
+          <div class="experience_details"><span class="experience_details-icon">✅</span><div><h4>JavaScript</h4><small class="text-light">Experienced</small></div></div>
+          <div class="experience_details"><span class="experience_details-icon">✅</span><div><h4>React</h4><small class="text-light">Intermediate</small></div></div>
+        </div>
+      </div>
+      <div class="experience_frontend">
+        <h3>Backend Development</h3>
+        <div class="experience_content">
+          <div class="experience_details"><span class="experience_details-icon">✅</span><div><h4>Node JS</h4><small class="text-light">Intermediate</small></div></div>
+          <div class="experience_details"><span class="experience_details-icon">✅</span><div><h4>MySQL</h4><small class="text-light">Experienced</small></div></div>
+          <div class="experience_details"><span class="experience_details-icon">✅</span><div><h4>PHP</h4><small class="text-light">Experienced</small></div></div>
+          <div class="experience_details"><span class="experience_details-icon">✅</span><div><h4>Git</h4><small class="text-light">Intermediate</small></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <h5>My Recent Works</h5>
+    <h2>Portfolio</h2>
+    <div class="container portfolio_container">
+      <!-- 7 project cards -->
+      <article class="portfolio_item">
+        <div class="p-browser"><div class="p-circle r"></div><div class="p-circle y"></div><div class="p-circle g"></div></div>
+        <div class="portfolio_item-image"><div class="img-placeholder p_item-image">web2.png</div></div>
+        <div class="portfolio_item-cta"><a href="#">⬡ GitHub</a><a href="#">🖥 Demo</a></div>
+      </article>
+      <article class="portfolio_item">
+        <div class="p-browser"><div class="p-circle r"></div><div class="p-circle y"></div><div class="p-circle g"></div></div>
+        <div class="portfolio_item-image"><div class="img-placeholder p_item-image">web1.png</div></div>
+        <div class="portfolio_item-cta"><a href="#">⬡ GitHub</a><a href="#">🖥 Demo</a></div>
+      </article>
+      <article class="portfolio_item">
+        <div class="p-browser"><div class="p-circle r"></div><div class="p-circle y"></div><div class="p-circle g"></div></div>
+        <div class="portfolio_item-image"><div class="img-placeholder p_item-image">web6.png</div></div>
+        <div class="portfolio_item-cta"><a href="#">⬡ GitHub</a><a href="#">🖥 Demo</a></div>
+      </article>
+      <article class="portfolio_item">
+        <div class="p-browser"><div class="p-circle r"></div><div class="p-circle y"></div><div class="p-circle g"></div></div>
+        <div class="portfolio_item-image"><div class="img-placeholder p_item-image">web4.png</div></div>
+        <div class="portfolio_item-cta"><a href="#">⬡ GitHub</a><a href="#">🖥 Demo</a></div>
+      </article>
+      <article class="portfolio_item">
+        <div class="p-browser"><div class="p-circle r"></div><div class="p-circle y"></div><div class="p-circle g"></div></div>
+        <div class="portfolio_item-image"><div class="img-placeholder p_item-image">web5.png</div></div>
+        <div class="portfolio_item-cta"><a href="#">⬡ GitHub</a><a href="#">🖥 Demo</a></div>
+      </article>
+      <article class="portfolio_item">
+        <div class="p-browser"><div class="p-circle r"></div><div class="p-circle y"></div><div class="p-circle g"></div></div>
+        <div class="portfolio_item-image"><div class="img-placeholder p_item-image">web7.png</div></div>
+        <div class="portfolio_item-cta"><a href="#">⬡ GitHub</a><a href="#">🖥 Demo</a></div>
+      </article>
+      <article class="portfolio_item">
+        <div class="p-browser"><div class="p-circle r"></div><div class="p-circle y"></div><div class="p-circle g"></div></div>
+        <div class="portfolio_item-image"><div class="img-placeholder p_item-image">web8.png</div></div>
+        <div class="portfolio_item-cta"><a href="#">⬡ GitHub</a><a href="#">🖥 Demo</a></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONTACTS -->
+  <section id="contacts">
+    <h5>Get In Touch</h5>
+    <h2>Contact Me</h2>
+    <div class="container contact_container">
+      <div class="contact_options">
+        <article class="contact_option">
+          <div class="contact_option-icon">✉️</div>
+          <h4>Email</h4>
+          <h5>anayak2u@gmail.com</h5>
+          <a href="mailto:anayak2u@gmail.com">Send Message</a>
+        </article>
+        <article class="contact_option">
+          <div class="contact_option-icon">💬</div>
+          <h4>Messenger</h4>
+          <h5>anoop</h5>
+          <a href="https://m.me/anoopnarayan" target="_blank" rel="noreferrer">Send Message</a>
+        </article>
+        <article class="contact_option">
+          <div class="contact_option-icon">📱</div>
+          <h4>WhatsApp</h4>
+          <h5>+91 9179-524-069</h5>
+          <a href="https://api.whatsapp.com/send?phone=919179524069" target="_blank" rel="noreferrer">Send Message</a>
+        </article>
+      </div>
+      <form>
+        <input type="text" placeholder="Your Full Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <textarea rows="7" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#home"><h2>Anoop Narayanan</h2></a>
+    <div class="footer_socials" style="margin-top:1rem;">
+      <a href="https://facebook.com" target="_blank" rel="noreferrer">fb</a>
+      <a href="https://instagram.com" target="_blank" rel="noreferrer">ig</a>
+      <a href="https://twitter.com" target="_blank" rel="noreferrer">tw</a>
+      <a href="https://linkedin.com" target="_blank" rel="noreferrer">in</a>
+    </div>
+    <div class="footer_copyright">
+      <small>&copy; Anoop Narayanan 2022. All rights reserved.</small>
+    </div>
+  </footer>
+
+</body>
+</html>
